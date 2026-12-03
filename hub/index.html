@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★ Trashcan Hub — BoduareLabs</title>
+<style>
+:root{--acc:#B35400;--bg:#EDEFF2;--card:#fff;--tx:#222}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,sans-serif}
+header{background:#1F2937;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:19px}header span{opacity:.8;font-size:13px}header select{margin-left:auto;padding:5px;border-radius:6px;border:0}
+main{padding:4px 12px 60px;max-width:980px;margin:0 auto}
+h2{margin:22px 0 8px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.card{background:var(--card);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px #0001}
+.card b{font-size:15px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ccc;margin-right:6px}
+.dot.on{background:#16A34A}.dot.off{background:#DC2626}
+.mut{color:#666;font-size:13px}.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+a.go{background:var(--acc);color:#fff;border-radius:8px;padding:7px 14px;font-weight:600;text-decoration:none;font-size:14px}
+button.cp{background:#fff;color:var(--acc);border:2px solid var(--acc);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
+code{background:#F1F5F9;padding:2px 6px;border-radius:5px;font-size:13px;word-break:break-all}
+ul.setup{background:var(--card);border-radius:10px;padding:14px 14px 14px 32px;box-shadow:0 1px 3px #0001}
+ul.setup li{margin:6px 0}
+footer{text-align:center;color:#666;margin:26px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header><b>★ Trashcan Hub</b><span id="sub"></span>
+<select id="lang"><option value="it">IT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option></select></header>
+<main>
+<h2 id="h-web"></h2><div class="grid" id="g-web"></div>
+<h2 id="h-desk"></h2><div class="grid" id="g-desk"></div>
+<h2 id="h-cli"></h2><div class="grid" id="g-cli"></div>
+<h2 id="h-sw"></h2><div class="grid" id="g-sw"></div>
+<h2 id="h-setup"></h2><ul class="setup" id="g-setup"></ul>
+<footer>BoduareLabs © — MacPro6,1 · Monterey</footer>
+</main>
+<script>
+const WEB = [
+["PodPanel","BoduareLabs-NEW-PodPanel",8081,{it:"podcast locali",en:"local podcasts",es:"pódcasts locales",fr:"podcasts locaux",de:"lokale Podcasts"}],
+["Simultaneo","BoduareLabs-NEW-Simultaneo",8082,{it:"traduttore simultaneo",en:"simultaneous translator",es:"traductor simultáneo",fr:"traducteur simultané",de:"Simultanübersetzer"}],
+["Riunioni","BoduareLabs-NEW-Riunioni",8083,{it:"trascrizione riunioni",en:"meeting transcripts",es:"transcripción reuniones",fr:"transcription réunions",de:"Meeting-Transkripte"}],
+["Sottotitoli","BoduareLabs-NEW-Sottotitoli",8084,{it:"sottotitoli video",en:"video subtitles",es:"subtítulos de video",fr:"sous-titres vidéo",de:"Video-Untertitel"}],
+["SottotitoliLive","BoduareLabs-NEW-SottotitoliLive",8085,{it:"sottotitoli live",en:"live subtitles",es:"subtítulos en vivo",fr:"sous-titres live",de:"Live-Untertitel"}],
+["Giornalisti","BoduareLabs-NEW-Giornalisti",8086,{it:"quaderno reporter",en:"reporter notebook",es:"cuaderno reportero",fr:"carnet reporter",de:"Reporter-Notizbuch"}],
+["Interviste","BoduareLabs-NEW-Interviste",8087,{it:"interviste",en:"interviews",es:"entrevistas",fr:"interviews",de:"Interviews"}],
+["Verbali","BoduareLabs-NEW-Verbali",8088,{it:"verbali auto",en:"auto minutes",es:"actas auto",fr:"PV auto",de:"Auto-Protokolle"}],
+["Chiamate","BoduareLabs-NEW-Chiamate",8089,{it:"agenda chiamate",en:"call agenda",es:"agenda llamadas",fr:"agenda appels",de:"Anruf-Agenda"}],
+["TutorAudio","BoduareLabs-NEW-TutorAudio",8090,{it:"tutor lingue",en:"language tutor",es:"tutor idiomas",fr:"tuteur langues",de:"Sprach-Tutor"}],
+["Colloqui","BoduareLabs-NEW-Colloqui",8091,{it:"simula colloqui",en:"interview sim",es:"simula entrevistas",fr:"simu entretiens",de:"Bewerbungs-Sim"}],
+["Pronuncia","BoduareLabs-NEW-Pronuncia",8092,{it:"pronuncia",en:"pronunciation",es:"pronunciación",fr:"prononciation",de:"Aussprache"}],
+["LibriAudio","BoduareLabs-NEW-LibriAudio",8093,{it:"audiolibri",en:"audiobooks",es:"audiolibros",fr:"livres audio",de:"Hörbücher"}],
+["VoceSintesi","BoduareLabs-NEW-VoceSintesi",8094,{it:"studio vocale",en:"voice studio",es:"estudio vocal",fr:"studio vocal",de:"Stimm-Studio"}],
+["Denoise","BoduareLabs-NEW-Denoise",8095,{it:"pulizia audio",en:"audio cleanup",es:"limpieza audio",fr:"nettoyage audio",de:"Audio-Reinigung"}],
+["Master","BoduareLabs-NEW-Master",8096,{it:"mixer tracce",en:"track mixer",es:"mezclador pistas",fr:"mixeur pistes",de:"Spur-Mixer"}],
+["EditorComandi","BoduareLabs-NEW-EditorComandi",8097,{it:"editor comandi",en:"command editor",es:"editor comandos",fr:"éditeur commandes",de:"Befehls-Editor"}],
+["Fatture","BoduareLabs-NEW-Fatture",8098,{it:"fatture e scontrini",en:"invoices & receipts",es:"facturas y recibos",fr:"factures et reçus",de:"Rechnungen & Belege"}]
+];
+const DESK = [
+["PhotoFind","BODUARELABS-PHOTOFIND","python3 photofind.py",{it:"foto → prodotti ecommerce",en:"photo → ecommerce products",es:"foto → productos",fr:"photo → produits",de:"Foto → Produkte"}],
+["Tripus","BODUARELABS-TRIPUS","python3 tripus.py",{it:"agente di viaggi",en:"travel agent",es:"agente de viajes",fr:"agent de voyages",de:"Reiseagent"}],
+["Capelli 3.0","BODUARELABS-CAPELLI-3.0","python3 capelli.py",{it:"prova tagli e colori",en:"try cuts & colors",es:"prueba cortes",fr:"essayez coupes",de:"Schnitte testen"}],
+["AppAgent V1","BoduareLabs--AppAgent-Desktop-UI","python3 src/appagent_ui.py",{it:"agente cloud (serve chiave)",en:"cloud agent (needs key)",es:"agente nube (clave)",fr:"agent cloud (clé)",de:"Cloud-Agent (Key)"}],
+["AppAgent V2","BoduareLabs--AppAgent-Desktop-UI","python3 src/appagent_v2_ui.py",{it:"agente offline USB",en:"offline USB agent",es:"agente offline USB",fr:"agent offline USB",de:"Offline-USB-Agent"}]
+];
+const CLI = [
+["Codami","BODUARELABS-CODAMI","python3 agente.py"],
+["MuSecoder","BoduareLabs-MUSECODER","python3 musecoder.py"],
+["MaCoder","BoduareLabs-MACODER","python3 -m app.main"],
+["Cheapfly","BODUARELABS-CHEAPFLY","pip install -e \"pc[dev]\" && cheapfly --help"],
+["Spowny","BODUARELABS-SPOWNY","pip install -e \"pc[dev]\" && spowny --help"],
+["Heardy","BODUARELABS-HEARDY","pip install -e \"pc[dev]\" && heardy --help"]
+];
+const SWIFT = ["BODUARELABS-DICTATOR","BODUARELABS-TRANSLATOR","BoduareLabs-MIDI-GEN","BODUARELABS-TANIME"];
+const T = {
+it:{sub:"tutte le app BoduareLabs su questo Mac",web:"① Web app — server + browser",desk:"② Desktop Python — tkinter",cli:"③ CLI Python — Terminale",sw:"④ Swift Mac — Xcode",setup:"⑤ Setup Monterey (Trashcan 2013)",open:"Apri",copy:"Copia",up:"attiva",down:"spenta",run:"Avvia così:",swnote:"Apri Package.swift in Xcode 14.2 e compila (solo Intel). Le cartelle ios/ non girano sul Trashcan.",
+setup:["Monterey su MacPro6,1 via OpenCore Legacy Patcher.","Python: python.org 3.11+ (tkinter incluso). Verifica: <code>python3 -c \"import tkinter\"</code>.","Xcode Command Line Tools: <code>xcode-select --install</code> (serve git).","Ollama: <code>ollama pull qwen2.5:7b</code> e <code>ollama pull llava:7b</code> — con 6 core / 64 GB girano bene su CPU.","D500 FirePro non usata da AI locale (tutto CPU) — normale.","Porte 8081–8098: se occupate, cambia il numero negli script avvia/."]},
+en:{sub:"every BoduareLabs app on this Mac",web:"① Web apps — server + browser",desk:"② Desktop Python — tkinter",cli:"③ Python CLIs — Terminal",sw:"④ Swift Mac — Xcode",setup:"⑤ Monterey setup (Trashcan 2013)",open:"Open",copy:"Copy",up:"up",down:"down",run:"Run with:",swnote:"Open Package.swift in Xcode 14.2 and build (Intel only). ios/ folders do not run on the Trashcan.",
+setup:["Monterey on MacPro6,1 via OpenCore Legacy Patcher.","Python: python.org 3.11+ (tkinter included). Check: <code>python3 -c \"import tkinter\"</code>.","Xcode Command Line Tools: <code>xcode-select --install</code> (for git).","Ollama: <code>ollama pull qwen2.5:7b</code> and <code>ollama pull llava:7b</code> — run fine on CPU with 6 cores / 64 GB.","D500 FirePro unused by local AI (all CPU) — normal.","Ports 8081–8098: if busy, change the number in the avvia/ scripts."]},
+es:{sub:"todas las apps en este Mac",web:"① Web — server + navegador",desk:"② Desktop Python — tkinter",cli:"③ CLI Python — Terminal",sw:"④ Swift Mac — Xcode",setup:"⑤ Setup Monterey (Trashcan 2013)",open:"Abrir",copy:"Copiar",up:"activa",down:"apagada",run:"Ejecuta con:",swnote:"Abre Package.swift en Xcode 14.2 y compila (solo Intel). Las carpetas ios/ no corren en el Trashcan.",
+setup:["Monterey en MacPro6,1 vía OpenCore Legacy Patcher.","Python: python.org 3.11+ (tkinter incluido).","Xcode Command Line Tools: <code>xcode-select --install</code>.","Ollama: <code>ollama pull qwen2.5:7b</code> y <code>ollama pull llava:7b</code> — bien en CPU con 6 núcleos / 64 GB.","D500 FirePro no usada por la IA local (todo CPU) — normal.","Puertos 8081–8098: si están ocupados, cambia el número en avvia/."]},
+fr:{sub:"toutes les apps sur ce Mac",web:"① Web — serveur + navigateur",desk:"② Desktop Python — tkinter",cli:"③ CLI Python — Terminal",sw:"④ Swift Mac — Xcode",setup:"⑤ Setup Monterey (Trashcan 2013)",open:"Ouvrir",copy:"Copier",up:"en ligne",down:"hors ligne",run:"Lancer avec :",swnote:"Ouvrez Package.swift dans Xcode 14.2 et compilez (Intel uniquement). Les dossiers ios/ ne tournent pas sur le Trashcan.",
+setup:["Monterey sur MacPro6,1 via OpenCore Legacy Patcher.","Python : python.org 3.11+ (tkinter inclus).","Xcode Command Line Tools : <code>xcode-select --install</code>.","Ollama : <code>ollama pull qwen2.5:7b</code> et <code>ollama pull llava:7b</code> — bien sur CPU avec 6 cœurs / 64 Go.","D500 FirePro inutilisé par l'IA locale (tout CPU) — normal.","Ports 8081–8098 : si occupés, changez le numéro dans avvia/."]},
+de:{sub:"alle Apps auf diesem Mac",web:"① Web — Server + Browser",desk:"② Desktop-Python — tkinter",cli:"③ Python-CLIs — Terminal",sw:"④ Swift-Mac — Xcode",setup:"⑤ Monterey-Setup (Trashcan 2013)",open:"Öffnen",copy:"Kopieren",up:"an",down:"aus",run:"Starten mit:",swnote:"Package.swift in Xcode 14.2 öffnen und bauen (nur Intel). ios/-Ordner laufen nicht auf dem Trashcan.",
+setup:["Monterey auf MacPro6,1 via OpenCore Legacy Patcher.","Python: python.org 3.11+ (tkinter dabei).","Xcode Command Line Tools: <code>xcode-select --install</code>.","Ollama: <code>ollama pull qwen2.5:7b</code> und <code>ollama pull llava:7b</code> — gut auf CPU mit 6 Kernen / 64 GB.","D500 FirePro von lokaler KI ungenutzt (alles CPU) — normal.","Ports 8081–8098: falls belegt, Nummer in avvia/ ändern."]}
+};
+let LANG = "it";
+async function ping(port, el) {
+  try { await fetch("http://localhost:" + port + "/", {mode: "no-cors", signal: AbortSignal.timeout(3000)}); el.className = "dot on"; el.nextSibling.textContent = " " + T[LANG].up; }
+  catch(e) { el.className = "dot off"; el.nextSibling.textContent = " " + T[LANG].down; }
+}
+function render() {
+  const t = T[LANG];
+  document.getElementById("sub").textContent = t.sub;
+  document.getElementById("h-web").textContent = t.web;
+  document.getElementById("h-desk").textContent = t.desk;
+  document.getElementById("h-cli").textContent = t.cli;
+  document.getElementById("h-sw").textContent = t.sw;
+  document.getElementById("h-setup").textContent = t.setup;
+  const gw = document.getElementById("g-web"); gw.innerHTML = "";
+  for (const [n, r, p, d] of WEB) {
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = "<b><span class=\"dot\"></span><span class=\"st\"></span> " + n + "</b><div class=\"mut\">" + d[LANG] + " · :" + p + "</div><div class=\"row\"><a class=\"go\" href=\"http://localhost:" + p + "/\">" + t.open + "</a></div>";
+    gw.appendChild(div);
+    ping(p, div.querySelector(".dot"));
+  }
+  const gd = document.getElementById("g-desk"); gd.innerHTML = "";
+  for (const [n, r, cmd, d] of DESK) {
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = "<b>" + n + "</b><div class=\"mut\">" + d[LANG] + "</div><div class=\"mut\">" + t.run + "</div><div class=\"row\"><code>cd ~/BoduareLabs/" + r + " && " + cmd + "</code><button class=\"cp\">" + t.copy + "</button></div>";
+    div.querySelector(".cp").onclick = e => { navigator.clipboard.writeText("cd ~/BoduareLabs/" + r + " && " + cmd); e.target.textContent = "✓"; };
+    gd.appendChild(div);
+  }
+  const gc = document.getElementById("g-cli"); gc.innerHTML = "";
+  for (const [n, r, cmd] of CLI) {
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = "<b>" + n + "</b><div class=\"mut\">~/BoduareLabs/" + r + "</div><div class=\"row\"><code>" + cmd + "</code><button class=\"cp\">" + t.copy + "</button></div>";
+    div.querySelector(".cp").onclick = e => { navigator.clipboard.writeText(cmd); e.target.textContent = "✓"; };
+    gc.appendChild(div);
+  }
+  const gs = document.getElementById("g-sw"); gs.innerHTML = "";
+  for (const r of SWIFT) {
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = "<b>" + r.replace("BODUARELABS-","").replace("BoduareLabs-","") + "</b><div class=\"mut\">" + t.swnote + "</div>";
+    gs.appendChild(div);
+  }
+  document.getElementById("g-setup").innerHTML = t.setup.map(s => "<li>" + s + "</li>").join("");
+}
+document.getElementById("lang").onchange = e => { LANG = e.target.value; render(); };
+render();
+</script>
+</body>
+</html>
